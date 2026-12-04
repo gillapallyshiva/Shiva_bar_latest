@@ -1,31 +1,43 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const hamburger = document.getElementById("hamburger");
-  const mainNav = document.getElementById("mainNav");
 
-  if (!hamburger || !mainNav) return;
+document.addEventListener("DOMContentLoaded", function () {
 
-  const setMenuState = (isOpen) => {
-    mainNav.classList.toggle("active", isOpen);
-    hamburger.classList.toggle("active", isOpen);
-    hamburger.setAttribute("aria-expanded", String(isOpen));
-  };
+    const hamburger = document.getElementById("hamburger");
+    const mainNav = document.getElementById("mainNav");
 
-  hamburger.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const isOpen = !mainNav.classList.contains("active");
-    setMenuState(isOpen);
-  });
+    hamburger.addEventListener("click", function () {
 
-  mainNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setMenuState(false));
-  });
+        hamburger.classList.toggle("active");
+        mainNav.classList.toggle("active");
 
-  document.addEventListener("click", (e) => {
-    if (!mainNav.contains(e.target) && !hamburger.contains(e.target)) {
-      setMenuState(false);
-    }
-  });
+        const isExpanded = hamburger.classList.contains("active");
+
+        hamburger.setAttribute("aria-expanded", isExpanded);
+
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener("click", function (event) {
+
+        if (!hamburger.contains(event.target) &&
+            !mainNav.contains(event.target)) {
+
+            hamburger.classList.remove("active");
+            mainNav.classList.remove("active");
+            hamburger.setAttribute("aria-expanded", "false");
+
+        }
+
+    });
+
+    // Close menu after clicking a navigation link
+    mainNav.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+            hamburger.classList.remove("active");
+            mainNav.classList.remove("active");
+            hamburger.setAttribute("aria-expanded", "false");
+        });
+
+    });
+
 });
-
-
-
